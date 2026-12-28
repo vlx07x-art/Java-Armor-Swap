@@ -2,19 +2,14 @@ import { world, system } from "@minecraft/server";
 
 const previousEquipment = new Map();
 
-const slots = [
-  "Head",
-  "Chest",
-  "Legs",
-  "Feet"
-];
+const slots = ["Head", "Chest", "Legs", "Feet"];
 
 function getEquipment(player) {
-  const component = player.getComponent("minecraft:equippable");
-  if (!component) return null;
+  const equipment = player.getComponent("minecraft:equippable");
+  if (!equipment) return null;
 
   return slots.map(slot => {
-    const item = component.getEquipment(slot);
+    const item = equipment.getEquipment(slot);
     return item ? item.typeId : "empty";
   });
 }
@@ -26,16 +21,8 @@ system.runInterval(() => {
 
     const previous = previousEquipment.get(player.id);
 
-    if (previous) {
-      const changed = current.some(
-        (item, index) => item !== previous[index]
-      );
-
-      if (changed) {
-        console.warn(
-          `[Java Armor Swap] Equipment changed: ${player.name}`
-        );
-      }
+    if (previous && current.some((item, i) => item !== previous[i])) {
+      console.warn("Armor or elytra changed: " + player.name);
     }
 
     previousEquipment.set(player.id, current);
