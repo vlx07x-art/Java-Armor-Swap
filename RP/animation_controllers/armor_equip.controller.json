@@ -5,8 +5,20 @@
       "initial_state": "default",
       "states": {
         "default": {
+          "transitions": [
+            {
+              "swing": "query.is_sprinting"
+            }
+          ]
+        },
+        "swing": {
           "animations": [
             "armor_equip"
+          ],
+          "transitions": [
+            {
+              "default": "query.any_animation_finished"
+            }
           ]
         }
       }
