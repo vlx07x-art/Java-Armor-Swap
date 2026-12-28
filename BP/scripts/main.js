@@ -1,39 +1,52 @@
-
 import { world, system } from "@minecraft/server";
 
 const previousEquipment = new Map();
 
-const slots = ["Head", "Chest", "Legs", "Feet"];
+const slots = [
+    "Head",
+    "Chest",
+    "Legs",
+    "Feet"
+];
 
 function getEquipment(player) {
-  const equipment = player.getComponent("minecraft:equippable");
-  if (!equipment) return null;
+    const equipment = player.getComponent("minecraft:equippable");
 
-  return slots.map(slot => {
-    const item = equipment.getEquipment(slot);
-    return item ? item.typeId : "empty";
-  });
+    if (!equipment) return null;
+
+    return slots.map(slot => {
+        const item = equipment.getEquipment(slot);
+        return item ? item.typeId : "empty";
+    });
 }
 
 system.runInterval(() => {
-  for (const player of world.getAllPlayers()) {
-    const current = getEquipment(player);
-    if (!current) continue;
+    for (const player of world.getAllPlayers()) {
 
-    const previous = previousEquipment.get(player.id);
+        const current = getEquipment(player);
 
-    if (previous && current.some((item, i) => item !== previous[i])) {
-      try {
-        player.playAnimation("animation.player.armor_equip");
-      } catch (error) {
-        console.warn("Armor animation failed: " + error);
-      }
+        if (!current) continue;
+
+        const previous = previousEquipment.get(player.id);
+
+        if (previous && current.some((item, index) =>
+            item !== previous[index]
+        )) {
+            try {
+                player.playAnimation(
+                    "animation.player.armor_equip"
+                );
+            } catch (error) {
+                console.warn(
+                    "Armor animation failed: " + error
+                );
+            }
+        }
+
+        previousEquipment.set(player.id, current);
     }
-
-    previousEquipment.set(player.id, current);
-  }
 }, 1);
 
 world.afterEvents.playerLeave.subscribe(event => {
-  previousEquipment.delete(event.playerId);
+    previousEquipment.delete(event.playerId);
 });
