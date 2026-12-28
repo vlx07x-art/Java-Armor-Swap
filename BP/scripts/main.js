@@ -1,3 +1,4 @@
+
 import { world, system } from "@minecraft/server";
 
 const previousEquipment = new Map();
@@ -22,7 +23,11 @@ system.runInterval(() => {
     const previous = previousEquipment.get(player.id);
 
     if (previous && current.some((item, i) => item !== previous[i])) {
-      console.warn("Armor or elytra changed: " + player.name);
+      try {
+        player.playAnimation("animation.player.armor_equip");
+      } catch (error) {
+        console.warn("Armor animation failed: " + error);
+      }
     }
 
     previousEquipment.set(player.id, current);
