@@ -1,3 +1,4 @@
+
 {
   "format_version": "1.10.0",
   "animation_controllers": {
@@ -7,7 +8,7 @@
         "default": {
           "transitions": [
             {
-              "swing": "query.is_sprinting"
+              "swing": "query.any_animation_finished"
             }
           ]
         },
