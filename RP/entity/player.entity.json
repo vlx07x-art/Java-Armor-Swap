@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:player",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/steve"
+      },
+      "geometry": {
+        "default": "geometry.humanoid.custom"
+      },
+      "animations": {
+        "armor_equip": "animation.player.armor_equip",
+        "armor_equip_controller": "controller.animation.player.armor_equip"
+      },
+      "scripts": {
+        "animate": [
+          "armor_equip_controller"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.player"
+      ]
+    }
+  }
+}
