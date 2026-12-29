@@ -5,8 +5,20 @@
       "initial_state": "default",
       "states": {
         "default": {
+          "transitions": [
+            {
+              "playing": "query.any_animation_finished"
+            }
+          ]
+        },
+        "playing": {
           "animations": [
             "armor_equip"
+          ],
+          "transitions": [
+            {
+              "default": "query.any_animation_finished"
+            }
           ]
         }
       }
