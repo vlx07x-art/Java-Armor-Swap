@@ -5,21 +5,21 @@
     "name": "Java Armor Swap BP",
     "description": "Detects armor and elytra equipment changes",
     "uuid": "c53f8e42-9a67-4d13-bf54-0e8a34f6c723",
-    "version": [1, 0, 1],
-    "min_engine_version": [1, 20, 0]
+    "version": [1, 0, 2],
+    "min_engine_version": [1, 26, 71]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "d64a9f53-ab78-4e24-c065-1f9b45a7d834",
-      "version": [1, 0, 1]
+      "version": [1, 0, 2]
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "e75b0a64-bc89-4f35-d176-20ac56b8e945",
       "entry": "scripts/main.js",
-      "version": [1, 0, 1]
+      "version": [1, 0, 2]
     }
   ],
   "dependencies": [
@@ -29,7 +29,7 @@
     },
     {
       "module_name": "@minecraft/server",
-      "version": "2.0.0"
+      "version": "2.12.0"
     }
   ]
 }
