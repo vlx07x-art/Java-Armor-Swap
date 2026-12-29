@@ -2,46 +2,55 @@
 import { world, system } from "@minecraft/server";
 
 const previousEquipment = new Map();
-const announced = new Set();
+const reportedErrors = new Set();
 
 const slots = ["head", "chest", "legs", "feet"];
 
 function getEquipment(player) {
     const equipment = player.getComponent("minecraft:equippable");
 
-    if (!equipment) return null;
+    if (!equipment) {
+        throw new Error("Could not access player equipment.");
+    }
 
     return slots.map(slot => {
         const item = equipment.getEquipment(slot);
-        return item ? `${item.typeId}:${item.amount}` : "empty";
+        return item ? item.typeId : "empty";
     });
 }
 
+// Confirm that the script has started.
+system.run(() => {
+    world.sendMessage(
+        "§a[Java Armor Swap] Script loaded successfully!"
+    );
+});
+
+// Check equipment every game tick.
 system.runInterval(() => {
     for (const player of world.getAllPlayers()) {
         try {
             const current = getEquipment(player);
-            if (!current) continue;
-
-            if (!announced.has(player.id)) {
-                announced.add(player.id);
-                player.sendMessage("§a[Armor Swap] Script loaded!");
-            }
-
             const previous = previousEquipment.get(player.id);
 
-            if (previous && current.some((item, index) =>
-                item !== previous[index]
-            )) {
-                player.sendMessage("§e[Armor Swap] Equipment change detected!");
+            if (previous === undefined) {
+                previousEquipment.set(player.id, current);
+                continue;
+            }
 
+            const changed = current.some(
+                (item, index) => item !== previous[index]
+            );
+
+            if (changed) {
                 try {
                     player.playAnimation(
                         "animation.player.armor_equip"
                     );
                 } catch (error) {
                     player.sendMessage(
-                        "§cAnimation error: " + String(error)
+                        "§c[Armor Swap] Animation error: " +
+                        String(error)
                     );
                     console.warn(String(error));
                 }
@@ -50,12 +59,20 @@ system.runInterval(() => {
             previousEquipment.set(player.id, current);
 
         } catch (error) {
-            console.warn("Armor swap error: " + String(error));
+            if (!reportedErrors.has(player.id)) {
+                reportedErrors.add(player.id);
+                player.sendMessage(
+                    "§c[Armor Swap] Equipment error: " +
+                    String(error)
+                );
+            }
+
+            console.warn("Armor Swap: " + String(error));
         }
     }
 }, 1);
 
 world.afterEvents.playerLeave.subscribe(event => {
     previousEquipment.delete(event.playerId);
-    announced.delete(event.playerId);
+    reportedErrors.delete(event.playerId);
 });
