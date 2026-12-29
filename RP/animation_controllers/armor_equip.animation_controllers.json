@@ -5,21 +5,8 @@
       "initial_state": "default",
       "states": {
         "default": {
-          "animations": [],
-          "transitions": [
-            {
-              "swing": "query.any_animation_finished"
-            }
-          ]
-        },
-        "swing": {
           "animations": [
             "armor_equip"
-          ],
-          "transitions": [
-            {
-              "default": "query.any_animation_finished"
-            }
           ]
         }
       }
