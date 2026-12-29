@@ -1,4 +1,3 @@
-
 import { world, system } from "@minecraft/server";
 
 const previousEquipment = new Map();
@@ -19,14 +18,12 @@ function getEquipment(player) {
     });
 }
 
-// Confirm that the script has started.
 system.run(() => {
     world.sendMessage(
         "§a[Java Armor Swap] Script loaded successfully!"
     );
 });
 
-// Check equipment every game tick.
 system.runInterval(() => {
     for (const player of world.getAllPlayers()) {
         try {
